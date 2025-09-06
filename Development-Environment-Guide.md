@@ -12,11 +12,16 @@
 > 모든 것을 새롭게 설치해야 한다면 scoop를 통해 설치하는 것을 권장합니다. 하지만 이미 설치된 앱이 있다면 scoop로 설치하지 않는 것도 좋습니다.
 
 ### 설치
-- Windows PowerShell을 관리자권한이 아닌 상태로 열어서 아래의 명령을 실행합니다.
+- `Win+X` 핫키를 이용해서 Windows PowerShell을 관리자권한이 아닌 상태로 엽니다.
+- Powershell에서 아래의 명령으로 다운로드한 파일도 실행할수 있도록 권한을 설정합니다.
+```powershell
+Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
+```
+- 아래의 명령으로 scoop를 설치합니다.
 ```powershell
 irm get.scoop.sh | iex
 ```
-- 보안과 관련하여 설치를 사용자폴더에 진행하도록 되어 있어 PowerShell을 관리자권한으로 열면 오류가 발생하니 주의를 요합니다.
+- 보안과 관련하여 PowerShell을 관리자권한으로 열면 오류가 발생하니 주의를 요합니다.
 
 ### 검증
 ```
