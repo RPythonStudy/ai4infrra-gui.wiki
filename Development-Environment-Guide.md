@@ -159,23 +159,19 @@ make --version
 
 ## 표준사용자 R 설치
 - scoop로 R을 설치할 수도 있습니다만 레지스트리에 등록되지 않아서 RStudio에서 R 경로를 인식하지 못하는 제한점이 있습니다.
-- 그래서 표준사용자 폴더에 직접 설치하는 방법으로 진행하였습니다.
+- 그래서 CRAN으로부터 윈도우용 설치파일을 다운로드하여 표준사용자 폴더에 직접 설치하는 방법으로 진행하였습니다.
 ```
-C:\Users\<사용자명>\AppData\Local\Programs\R\
+C:\Users\<사용자명>\AppData\Local\Programs\R\4.4.3\
+```
+- 버전별로 설치가 가능합니다.
+
+## 표준사용자 Rtools 설치 (옵션)
+- Rtools는 R이 단순 스크립트 언어로만 쓰이지 않고, C/C++/Fortran 확장 패키지를 Windows에서 문제없이 빌드할 수 있게 해주는 컴파일러·빌드 환경입니다.
+- 차후에 필요시 설치를 해도 무방합니다.
+- CRAN으로부터 설치파일을 다운도르하여 표준사용자 폴더 C:\Users\<사용자명>\에 직접 설치를 진행하였습니다. 
+- 설치 후 경로를 설정해야 하는데 앞서 이 프로젝트에서는 make란 자동화도구를 사용했는데, 이것이 이름이 같기 때문에 단순히 경로를 설정하면 앞서의 make가 호출되는 문제가 발생합니다. 이 문제를 극복하기 위해 표준사용자 환경변수에 rtools 경로를 주입하는 아래의 방법으로 진행하였습니다.
+- C:\Users\<사용자명>\.Renviron 파일을 생성하고
 ```
 
-### 설치
-- 현재 단계에서는 연구회 웹사이트를 참고하시길 바랍니다. (https://rpythonstudy.github.io/website/posts/R/install/R_setup.html)
+- 
 
-## RStudio
-> 일반적인 방법은 연구회 웹사이트를 참고하시길 바랍니다. (https://rpythonstudy.github.io/website/posts/R/install/RStudio_setup.html)
-
-### 설치
-- scoop를 통한 설치는 아래와 같습니다.
-```
-scoop install rstudio
-```
-### 실행
-```
-rstudio
-```
