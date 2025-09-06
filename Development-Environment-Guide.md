@@ -14,7 +14,7 @@ Windows 시스템에서 최상위 권한을 가지며, 보안상 기본적으로
 
 이 글에서는 R과 Python 기반 프로젝트 개발환경을 구축할 때, 관리자권한 사용자계정과 표준사용자 계정을 구분하여 진행하는 예시를 설명드리고자 합니다.
 
-## 현재계정 권한확인   
+## 현재 계정 권한확인   
 * Windows 설정/계정/사용자 정보에서 현재 로그인한 계정의 권한을 확인할 수 있습니다.
 관리자라고 되어 있으면 관리자권한 사용자 계정입니다.
 
@@ -69,10 +69,10 @@ git --version
 ```
 - git version 2.51.0.windows.1
 
-## pyenv
-> 파이썬 버전관리 툴입니다.
-> 이 프로젝트에서는 클론 후 지정된 파이썬 버전을 적용하기 위해 사용됩니다.
-> scoop로 설치하고 싶었으나 scoop 방식은 pyenv update가 너무 늦어 아래의 clone 방식으로 설치 진행하였습니다.
+## 표준사용자 및 관리자권한 사용자 pyenv 설치
+- 파이썬 버전관리 툴입니다. 특정 프로젝트를 클론 한 후에 지정된 파이썬 버전을 지정할 때 필요합니다. 따라서 표준사용자가 아니고 관리자권한 사용자라 할지라도 설치하는 것이 필요합니다.
+- 표준사용자의 경우 scoop로 pyenv를 설치하고 싶었으나 scoop를 통한 방식은 pyenv update가 너무 늦어 아직은 python 3.12.10을 설치할 수 없어 아래의 clone 방식으로 설치 진행하였습니다.
+- 관리자권한 사용자의 경우도 pyenv는 같은 방식으로 설치하시길 바랍니다.
 
 ### 이전설치 확인
 - 혹시라도 Windows 환경에 이전에 설치가 되었는지 확인이 필요하다면 아래의 명령을 실행해 
@@ -92,7 +92,7 @@ Remove-Item -Recurse -Force $HOME\.pyenv
 ```powershell
 Invoke-WebRequest -UseBasicParsing -Uri "https://raw.githubusercontent.com/pyenv-win/pyenv-win/master/pyenv-win/install-pyenv-win.ps1" -OutFile "./install-pyenv-win.ps1"; &"./install-pyenv-win.ps1"
 ```
-- 오류가 발생하면 chatGPR를 활용해서 해결하시길 바랍니다.
+- 오류가 발생하면 chatGPT를 활용해서 해결하시길 바랍니다.
 
 ### 검증
 ```
@@ -100,29 +100,29 @@ pyenv --version
 ```
 
 
-## python 설치
-> 파이선을 시스템에 native로 설치했더라도 제거하고 pyenv로 설치하는 것이 좋습니다. 그렇게 해야 향후에라도 다른 프로젝트에서 다른 버전의 파이썬으로 실행해야 할 때 전환이 용이합니다.
-
+## 표준사용자 계정/관리자권한 계정 python 설치
+- pyenv를 이용한 파이썬의 설치는 매우 간단합니다. 이는 사용자계정의 종류와 무관하게 잘 진행됩니다.
+- 기존의 system에 설치된 python이 있더라도 pyenv의 경로가 우선되기 때문에 꼭 시스템 설치를 제거하지 않더라도 사용 가능합니다.
 ### pyenv를 이용한 설치
 - 아래의 명령으로 원하는 버전의 파이썬을 설치합니다.
 ```
 pyenv install 3.12.10
 ```
-- 버전관리 프로그램들은 default 버전을 지정하도록 되어 있습니다. 시스템 전체에 적용할 default 버전을 지정하려면 아래의 명령을 실행합니다.
+- pyenv는 사용자전역의 default 버전을 지정하도록 되어 있습니다. 아래의 명령을 실행합니다.
 ```
 pyenv global 3.12.10
 ```
 
-## vs code 설치
-> 일반적인 방법은 연구회 웹사이트를 참고하시길 바랍니다. (https://rpythonstudy.github.io/website/posts/Python/install/VSCode_setup.html)
-
+## 표준사용자/관리자권한 사용자의 VS Code 설치
+- 일반적인 방법은 연구회 웹사이트를 참고하시길 바랍니다. (https://rpythonstudy.github.io/website/posts/Python/install/VSCode_setup.html)
+- 표준사용사는 아래의 scoop를 통한 설치를 추천합니다.
 ### 설치
 - scoop를 통한 설치는 아래의 명령을 실행합니다. 
 ```
 scoop bucket add extras
 scoop install vscode
 ```
-> 첫번째 명령은 scoop의 extras bucket을 추가하는 명령입니다. scoop의 기본 bucket에는 vscode가 없기 때문입니다.
+- 첫번째 명령은 scoop의 extras bucket을 추가하는 명령입니다. scoop의 기본 bucket에는 VS Code가 없기 때문입니다.
 
 ### 실행
 - PowerShell에서 아래의 명령을 실행합니다.
