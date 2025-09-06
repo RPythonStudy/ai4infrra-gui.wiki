@@ -48,17 +48,14 @@ irm get.scoop.sh | iex
 ```
 - 보안과 관련하여 PowerShell을 관리자권한으로 열면 오류가 발생하니 주의를 요합니다.
 
-### 검증
+### 설치검증
 ```
 scoop --version
 ```
+- v0.5.3 - Released at 2025-08-11
 
-### 재설치
-- 경로가 새로운 창에서도 경로가 적용되지 않으면 폴더를 삭제하고 재설치 해본다.
-
-## Git
-> 프로젝트 버전관리 및 clone을 위해서는 필수적이므로 반드시 설치하셔야 합니다.
-> 혹시 기존의 설치가 있고 제거를 원하신다면 제어판 설치앱에서 수동으로 제거하시면 됩니다.
+## 표준사용자 Git 설치
+프로젝트 버전관리 및 clone을 위해서는 필수적이므로 반드시 설치하셔야 합니다.
 
 ### 설치
 - Scoop를 통하지 않는 일반적인 설치는 연구회 웹사이트를 참고하세요. (https://rpythonstudy.github.io/website/posts/tools/git/git_install.html)
@@ -66,14 +63,11 @@ scoop --version
 ```powershell
 scoop install git
 ```
-- 아래의 메세지가 출력되는데 저자는 SSH 로그인을 하므로 bypass하였습니다 (별도설정 필요). HTTPs로 로그인을 굳이 원하신는 사용자라면 설정하셔야 합니다.
-```powershell
-Set Git Credential Manager Core by running: "git config --global credential.helper manager"
-```
-### 검증
+### 설치검증
 ```
 git --version
 ```
+- git version 2.51.0.windows.1
 
 ## pyenv
 > 파이썬 버전관리 툴입니다.
