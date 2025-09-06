@@ -1,6 +1,5 @@
-> 이 문서는 Bootstrapping Guide에서 언급되었던 Prerequisites(전제조건)들을 설치하는 가이드 문서입니다.
-> 자세한 가이드는 아니면 Windows 운영체제의 경우 저자가 테스트한 설치명령을 수록했다고 이해하시면 됩니다.
-
+이 문서는 운영체제별로 개발환경을 구축하는 방법입니다. 한편으로는 Bootstrapping Guide에서 언급되었던 Prerequisites(전제조건)들을 설치하는 가이드 문서입니다.
+---
 # Windows
 
 ## 계정과 권한
