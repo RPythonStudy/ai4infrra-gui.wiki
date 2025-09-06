@@ -188,4 +188,18 @@ C:\Users\<사용자명>\AppData\Local\Programs\RStudio\
 Sys.which("make")
 ```
 
+## 표준사용자 quarto 설치
+- Quarto 문서를 렌더링 등에 필요합니다.
+- 1.6.42 버전에서는 RPythonStudy/website 렌더링시에 오류가 없었으나 이후의 버전에서 오류가 발생하였습니다.
+### 설치
+- 그래서 이 프로잭트에서는 Quarto 버전을 아래와 같이 표준사용자 환경에 설치하였습니다.
+```
+scoop install quarto@1.6.42
+```
+### 검증
+```
+quarto --version
+```
+
+
 
