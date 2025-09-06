@@ -37,8 +37,8 @@ Windows용 command-line 패키지 설치 매니저입니다.
 * 이미 많은 앱들이 설치된 표준사용자계정이라면 모두 scoop로 재설치하는 것보다 scoop 없이 진행할 수 있습니다.
 
 ### 설치
-- `Win+X` 핫키를 이용해서 Windows PowerShell을 관리자권한이 아닌 상태로 엽니다.
-- Powershell에서 아래의 명령으로 다운로드한 파일도 실행할수 있도록 권한을 설정합니다.
+- `Win+X` 핫키를 이용해서 Windows PowerShell 터미널을 관리자권한이 아닌 상태로 엽니다.
+- 아래의 명령으로 Powershell이 다운로드한 파일도 실행할수 있도록 실행권한을 재설정합니다.
 ```powershell
 Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
 ```
