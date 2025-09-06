@@ -98,6 +98,7 @@ Invoke-WebRequest -UseBasicParsing -Uri "https://raw.githubusercontent.com/pyenv
 ```
 pyenv --version
 ```
+pyenv 3.1.1
 
 
 ## 표준사용자 계정/관리자권한 계정 python 설치
@@ -112,17 +113,20 @@ pyenv install 3.12.10
 ```
 pyenv global 3.12.10
 ```
+- * 3.12.10 (set by C:\Users\dev\.pyenv\pyenv-win\version)
+
 
 ## 표준사용자/관리자권한 사용자의 VS Code 설치
 - 일반적인 방법은 연구회 웹사이트를 참고하시길 바랍니다. (https://rpythonstudy.github.io/website/posts/Python/install/VSCode_setup.html)
 - 표준사용사는 아래의 scoop를 통한 설치를 추천합니다.
 ### 설치
-- scoop를 통한 설치는 아래의 명령을 실행합니다. 
+- scoop를 통한 설치는 먼저 아래의 명령을 실행합니다. 
 ```
 scoop bucket add extras
 scoop install vscode
 ```
 - 첫번째 명령은 scoop의 extras bucket을 추가하는 명령입니다. scoop의 기본 bucket에는 VS Code가 없기 때문입니다.
+- 'vscode' (1.103.2) was installed successfully!
 
 ### 실행
 - PowerShell에서 아래의 명령을 실행합니다.
@@ -131,10 +135,10 @@ code
 ```
 
 ## make 설치
-> 다양한 스크립트를 자동화하기 위해 사용됩니다.
-> 특히 Windows, macOS, Linux 모든 환경에서 사용할 수 있어 유용합니다.
-> 이 프로젝트에서는 clone 된 프로젝트를 사용할 수 있도록 준비하는 과정 상당부분을 Makefile을 통해 make로 자동화하였습니다.
-> 따라서 설치하는 것이 좋습니다.
+- 다양한 스크립트를 자동화하기 위해 사용됩니다.
+- 특히 Windows, macOS, Linux 모든 환경에서 사용할 수 있어 유용합니다.
+- 이 프로젝트에서는 clone 된 프로젝트를 사용할 수 있도록 준비하는 과정 상당부분을 Makefile을 통해 make로 자동화하였습니다.
+- 따라서 설치하는 것이 좋습니다.
 
 ### 설치
 ```
@@ -144,6 +148,7 @@ scoop install make
 ```
 make --version
 ```
+- GNU Make 4.4.1
 
 ## rig
 > R 언어의 패키지 버전 관리를 위해 사용됩니다.
