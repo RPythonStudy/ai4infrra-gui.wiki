@@ -170,8 +170,22 @@ C:\Users\<사용자명>\AppData\Local\Programs\R\4.4.3\
 - 차후에 필요시 설치를 해도 무방합니다.
 - CRAN으로부터 설치파일을 다운도르하여 표준사용자 폴더 C:\Users\<사용자명>\에 직접 설치를 진행하였습니다. 
 - 설치 후 경로를 설정해야 하는데 앞서 이 프로젝트에서는 make란 자동화도구를 사용했는데, 이것이 이름이 같기 때문에 단순히 경로를 설정하면 앞서의 make가 호출되는 문제가 발생합니다. 이 문제를 극복하기 위해 표준사용자 환경변수에 rtools 경로를 주입하는 아래의 방법으로 진행하였습니다.
-- C:\Users\<사용자명>\.Renviron 파일을 생성하고
+- C:\Users\<사용자명>\.Renviron 파일을 생성하고, 아래의 경로를 설정해 줍니다.
+```
+PATH="C:/Users/dev/rtools44/usr/bin;${PATH}"
+```
+- .Renviron 파일은 이 위치에 있으면 사용자전역으로 환경설정을 하여 R session이 시작될 때, 인식하게 됩니다.
+
+## 표준사용자 RStudio 설치
+- scoop로 RStudio를 설치하면 최신 R과 같이 설치되는데 다른 버전의 R로 변경이 되지 않는 제한점이 있습니다.
+- 그래서 scoop로 설치하지 않고 윈도우용 설치파일을 다운로드하여 표준사용자 폴더에 직접 설치를 진행하였습니다. 
+```
+C:\Users\<사용자명>\AppData\Local\Programs\RStudio\
+```
+- 설치 후 `Global options/R sessions/R version`에서 경로가 적절히 설정된 것을 확인할 수 있습니다.
+- R console에서 아래의 명령으로 rtools의 경로가 나타나면 rtools 경로도 .Renviron으로 잘 주입된 것을 알 수 있습니다.
+```
+Sys.which("make")
 ```
 
-- 
 
