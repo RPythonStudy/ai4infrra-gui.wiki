@@ -140,6 +140,18 @@ sudo mv quarto-${QUARTO_VERSION} /opt/quarto-${QUARTO_VERSION}
 sudo ln -sfn /opt/quarto-${QUARTO_VERSION}/bin/quarto /usr/local/bin/quarto
 ```
 
+## make 설치
+- 자동화 도구이며 다수의 프로젝트에서 사용되었기 때문에 설치 사용하시면 편리합니다.
+```
+sudo apt update
+sudo apt install build-essential
+```
+- 검증은
+```
+make --version
+```
+
+
 # Windows
 ## 계정과 권한
 * **Built-in Administrator 계정**   
