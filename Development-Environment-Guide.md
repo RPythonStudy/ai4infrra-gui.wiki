@@ -1,4 +1,48 @@
 운영체제별로 개발환경을 구축하는 가이드입니다. Bootstrapping Guide에서 언급되었던 Prerequisites(전제조건)들을 설치하는 가이드를 포함합니다.
+
+# WSL2
+Window10 2014 (Build 19041) 이상에서는 Windows 하부 시스템으로써의 Linux를 안정적으로 사용할 수 있습니다. (자신의 윈도우 운영체저 성능은 Powershell에서 `systeminfo`라는 명령으로 간단히 확인할 수 있습니다.) 저자는 Windows native 환경에서 개발(또는 단순히 clone하여 예제 프로젝트를 따라하는 학습)하는 것보다 Windows/WSL2에서 개발하는 것을 추천 드립니다.   
+
+물론 새로운 운영체제를 학습해야 하는 부담이 있지만, 노트북과 같이 RAM이 부족한 상황에서는 WSL2가 Window native보다 성능이 우수합니다. 예를 들어서 우리연구회 웹사이트의 모든 qmd 파일을 Windows native에서 RStudio로 렌더링에 시간이 10~20분 정도였다면, WSL2에서는 rstudio-server로 렌더링하니 1분~5분 정도로 단축되었기 때문입니다.   
+뿐만 아니라, 많은 앱들에서 설치 시간이 많이 줄어들게 됩니다. (이는 Windows native에 설치하는 것은 일반적으로 시간이 많이 소요되기 때문인것 같습니다.)   
+따라서 선택은 자유이지만 저자의 비록 짧은 경험이지만, 개발환경을 구축할 때 지금부터는 WSL2로 진행하는 것이 더 좋다고 추천드립니다.   
+
+(하지만 아래의 Windows 부분에 Windows native 환경에 개발환경을 구축하는 것도 별도로 설명해 두었으니 원하시면 그 부분을 참고하시면 됩니다.)
+
+## WSL2 가능한지 점검하기
+- WSL2 설정에서 초기에는 관리자 권한이 필요합니다. 필요시 아래의 Windows 부분에서 관리자계정에 대한 개념을 숙독하시지 바랍니다.
+- Powershell에서 `systeminfo`로 운영체제의 버전 확인
+- CPU의 가상화 지원여부 : `Ctrl`+`Shift`+`Esc` 키를 사용하여 작업관리자로 진입하고 성능/CPU에서 가상화:  사용/사용안함 무엇인지 확인
+- Windows 운영체제는 가능한데 CPU에 가상화: 사용안함으로 되어 있다면 BIOS에 들어가서 Virtualization Technology(Intel VT-x / AMD SVM) 항목을 직접 찾아 Enabled로 바꿔야 합니다.
+
+## WSL2 기능 활성화 상태 저검 및 켜기
+- 아래의 명령들은 Powershell을 관리자권한을 열어서 설정을 진행하셔야 합니다.
+- Powershell에서 아래의 명령으로 소프트웨어적으로도 활성화 상태를 점검합니다.
+```
+Get-WindowsOptionalFeature -Online -FeatureName Microsoft-Windows-Subsystem-Linux
+Get-WindowsOptionalFeature -Online -FeatureName VirtualMachinePlatform
+```
+- 만약에 disabled 상태 등이라면 아래의 명령으로 필요한 파일들을 추가로 설치하여 enabled 상태로 변경하시면 됩니다.
+```
+dism.exe /online /enable-feature /featurename:Microsoft-Windows-Subsystem-Linux /all /norestart
+dism.exe /online /enable-feature /featurename:VirtualMachinePlatform /all /norestart
+```
+- 설치과정 등의 문제로 제거를 해야하면 아래의 명령을 실행합니다.
+```
+dism.exe /online /disable-feature /featurename:VirtualMachinePlatform /norestart
+dism.exe /online /disable-feature /featurename:Microsoft-Windows-Subsystem-Linux /norestart
+```
+- 설치든 제거든 부팅이 필요합니다.
+
+## WSL2 버전 지정
+- 혹시 설치된 것이 있다면 아래의 명령으로 확인하시길 바랍니다.
+```
+wsl --set-default-version 2
+
+
+
+
+
 # Windows
 ## 계정과 권한
 * **Built-in Administrator 계정**   
@@ -200,6 +244,8 @@ scoop install quarto@1.6.42
 ```
 quarto --version
 ```
+
+
 
 
 
