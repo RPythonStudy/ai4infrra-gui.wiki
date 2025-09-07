@@ -37,8 +37,17 @@ dism.exe /online /disable-feature /featurename:Microsoft-Windows-Subsystem-Linux
 ## WSL2 버전 지정
 - 혹시 설치된 것이 있다면 아래의 명령으로 확인하시길 바랍니다.
 ```
+wsl --list --verbose
+```
+- 지정은 아래의 명령을 진행하시면 됩니다. 
+```
 wsl --set-default-version 2
 ```
+
+## 관리자권한 게정과 표준사용자 계정 선택
+- 다음 단계부터는 표준사용자 게정으로 연계하여 진행도 가능합니다.
+- 저자는 표준사용자 계정으로 전환하여 WLS2 설치를 진행하였습니다.
+
 
 
 
