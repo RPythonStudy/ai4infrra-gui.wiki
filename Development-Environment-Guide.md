@@ -98,7 +98,22 @@ pyenv install 3.12.10
 - code server라고 리눅스환경에서 사용하는 IDE가 있지만 WSL2에서는 Windows에 설치된 VS Code에 WSL2 Extension을 설치해서 양측을 모두 사용하는 것이 추천됩니다.
 - 단순히 WSL 확장을 설치만 하면 사용 가능합니다. 
 
+## rig 설치
+- rig는 R 언어를 버전별로 관리해 주는 툴입니다. 
+```
+`which sudo` curl -L https://rig.r-pkg.org/deb/rig.gpg -o /etc/apt/trusted.gpg.d/rig.gpg
+`which sudo` sh -c 'echo "deb http://rig.r-pkg.org/deb rig main" > /etc/apt/sources.list.d/rig.list'
+`which sudo` apt update
+`which sudo` apt install r-rig
+```
+### 검증
+```
+rig --version
+```
 
+## R 설치
+```
+rig add 
 
 
 
