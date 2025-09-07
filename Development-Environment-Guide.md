@@ -113,9 +113,32 @@ rig --version
 
 ## R 설치
 ```
-rig add 
+rig add 4.4.3
+```
 
+## rstudio-server 설치
+```
+sudo apt-get install gdebi-core
+wget https://download2.rstudio.org/server/jammy/amd64/rstudio-server-2024.12.1-563-amd64.deb
+sudo gdebi rstudio-server-2024.12.1-563-amd64.deb
+```
+### 접속
+```
+http://localhost:8787
+```
 
+## quarto 설치
+- Quarto 문서를 렌더링 등에 필요합니다.
+- 1.6.42 버전에서는 RPythonStudy/website 렌더링시에 오류가 없었으나 이후의 버전에서 오류가 발생하였습니다.
+### 설치
+- 그래서 이 프로잭트에서는 Quarto 버전을 아래와 같이 설치하였습니다.
+```
+QUARTO_VERSION=1.6.42
+wget https://github.com/quarto-dev/quarto-cli/releases/download/v${QUARTO_VERSION}/quarto-${QUARTO_VERSION}-linux-amd64.tar.gz
+tar -xzf quarto-${QUARTO_VERSION}-linux-amd64.tar.gz
+sudo mv quarto-${QUARTO_VERSION} /opt/quarto-${QUARTO_VERSION}
+sudo ln -sfn /opt/quarto-${QUARTO_VERSION}/bin/quarto /usr/local/bin/quarto
+```
 
 # Windows
 ## 계정과 권한
