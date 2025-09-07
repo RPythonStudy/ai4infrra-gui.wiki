@@ -38,7 +38,7 @@ dism.exe /online /disable-feature /featurename:Microsoft-Windows-Subsystem-Linux
 - 혹시 설치된 것이 있다면 아래의 명령으로 확인하시길 바랍니다.
 ```
 wsl --set-default-version 2
-
+```
 
 
 
