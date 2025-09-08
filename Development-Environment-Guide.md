@@ -93,11 +93,6 @@ wsl --set-default-version 2
 ```
 
 
-
-
-
-
-
 ## 표준사용자 계정으로 로그인
 다음 단계부터는 표준사용자 계정으로 연계하여 진행합니다.
 
@@ -107,9 +102,11 @@ wsl --set-default-version 2
 ```
 wsl --install -d Ubuntu-24.04
 ```
-
-### 검증
-- 설치된 버전을 확인합니다.
+- default Unix user accout   
+은 원하시는데로 설정하기고
+- password   
+로 설장하시면 됩니다.
+- 검증은 설치된 앱에서 아래의 명령으로 설치된 버전을 확인하시면 됩니다.
 ```
 lsb_release -a
 ```
