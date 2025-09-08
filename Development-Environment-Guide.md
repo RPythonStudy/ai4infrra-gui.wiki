@@ -81,22 +81,17 @@ Get-WindowsOptionalFeature -Online -FeatureName VirtualMachinePlatform
 dism.exe /online /enable-feature /featurename:Microsoft-Windows-Subsystem-Linux /all /norestart
 dism.exe /online /enable-feature /featurename:VirtualMachinePlatform /all /norestart
 ```
-- 설치과정 등의 문제로 제거를 해야하면 아래의 명령을 실행합니다.
+- 설치과정 등의 문제로 삭제 후 다시 설치하고 싶다면 아래의 제거를 진행 후 위의 설치를 다시 실행합니다.
 ```
 dism.exe /online /disable-feature /featurename:VirtualMachinePlatform /norestart
 dism.exe /online /disable-feature /featurename:Microsoft-Windows-Subsystem-Linux /norestart
 ```
 - 설치든 제거든 부팅이 필요합니다.
-
-## WSL2 버전 지정
-- 혹시 설치된 것이 있다면 아래의 명령으로 확인하시길 바랍니다.
-```
-wsl --list --verbose
-```
-- 지정은 아래의 명령을 진행하시면 됩니다. 
+- WSL2 버전 지정이 필요합니다. 
 ```
 wsl --set-default-version 2
 ```
+
 
 
 
