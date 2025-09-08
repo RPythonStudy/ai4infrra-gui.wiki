@@ -1,4 +1,5 @@
-운영체제별로 개발환경을 구축하는 가이드입니다.   Bootstrapping Guide에서 언급되었던 Prerequisites(전제조건)들을 설치하는 가이드를 포함합니다.
+운영체제별로 개발환경을 구축하는 가이드입니다.   
+Bootstrapping Guide에서 언급되었던 Prerequisites(전제조건)들을 설치하는 가이드를 포함합니다.
 
 # WSL2
 Window10 2014 (Build 19041) 이상에서는 Windows 하부 시스템으로써의 Linux를 안정적으로 사용할 수 있습니다. (자신의 윈도우 운영체저 성능은 Powershell에서 `systeminfo`라는 명령으로 간단히 확인할 수 있습니다.) 저자는 Windows native 환경에서 개발(또는 단순히 clone하여 예제 프로젝트를 따라하는 학습)하는 것보다 Windows/WSL2에서 개발하는 것을 추천 드립니다.   
