@@ -69,7 +69,7 @@ sudo 권한이 없는 계정으로, 시스템 변경은 불가하지만 프로�
 - CPU의 가상화 지원여부   
 `Ctrl`+`Shift`+`Esc` 키를 사용하여 작업관리자로 진입하고 성능/CPU에서 가상화:  사용/사용안함 무엇인지 확인
 - BIOS Virtualization Technology   
-- Windows 운영체제는 가능한데 CPU에 가상화: 사용안함으로 되어 있다면 BIOS에 들어가서 Virtualization Technology(Intel VT-x / AMD SVM) 항목을 직접 찾아 Enabled로 바꿔야 합니다.   
+Windows 운영체제는 가능한데 CPU에 가상화: 사용안함으로 되어 있다면 BIOS에 들어가서 Virtualization Technology(Intel VT-x / AMD SVM) 항목을 직접 찾아 Enabled로 바꿔야 합니다.   
 하드웨어적 점검 완료 후 소프트웨어적 설정 점검을 진행합니다.
 - Powershell 관리자권한: WSL과 Virtual 옵션상태를 알아봅니다.
 ```
