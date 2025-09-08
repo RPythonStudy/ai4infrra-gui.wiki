@@ -111,14 +111,6 @@ wsl --install -d Ubuntu-24.04
 lsb_release -a
 ```
 
-## apt update upgrade
-- apt는 ubuntu 운영체제의 패키지설치 관리자입니다. 설치가능한 목록을 별도 관리하고 있고, 이를 이용해서 원하는 패키지를 설치하게 됩니다.
-```
-sudo apt update
-sudo apt upgrade
-```
-- 위 명령은 인터네상의 최신 설치목록으로 내 ubuntu의 패키지 설치가능 목록을 최신화하는 것으로 이행하시면 됩니다.
-
 ## git 설치
 - Ubuntu에도 stable 버전의 git는 설치되어 있지만, 저자의 경우 노트북과 PC의 개발환경을 동일하게 유지하게 위해 버전을 동일하게 유지하고 있습니다. 그래서 ubuntu를 설치할 때도 버전을 지정하여 설치합니다.
 - git의 설치파일의 저장소는 ubuntu apt에 없기 때문에 아래의 명령으로 apt 목록에 추가해 줍니다.
@@ -127,6 +119,8 @@ sudo add-apt-repository ppa:git-core/ppa
 sudo apt update
 sudo apt install git=1:2.51.0-0ppa2~ubuntu24.04.1
 ```
+- 검증은 버전을 확인하시면 됩니다.
+
 - 설치 이후에 경로는 설정하고 초기화 스크립트를 사용자환경이 시작될 때 마다 실행될 수 있도록 합니다.
 - 이를 위해서 ~/.bashrc 파일의 마지막 부분에 아래을 추기해 줍니다.
 ```
