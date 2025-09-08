@@ -66,17 +66,12 @@ sudo 권한이 없는 계정으로, 시스템 변경은 불가하지만 프로�
 에서는 Windows 하부 시스템으로써의 Linux를 안정적으로 사용할 수 있습니다. 
 - systeminfo   
 자신의 윈도우 운영체저 성능은 Powershell에서 `systeminfo`라는 명령으로 간단히 확인할 수 있습니다.
-
-
-## WSL2 사용 가능성 평가 II
-- WSL2 설정에서 초기에는 관리자 권한이 필요합니다. 필요시 아래의 Windows 부분에서 관리자계정에 대한 개념을 숙독하시지 바랍니다.
-- Powershell에서 `systeminfo`로 운영체제의 버전 확인
-- CPU의 가상화 지원여부 : `Ctrl`+`Shift`+`Esc` 키를 사용하여 작업관리자로 진입하고 성능/CPU에서 가상화:  사용/사용안함 무엇인지 확인
-- Windows 운영체제는 가능한데 CPU에 가상화: 사용안함으로 되어 있다면 BIOS에 들어가서 Virtualization Technology(Intel VT-x / AMD SVM) 항목을 직접 찾아 Enabled로 바꿔야 합니다.
-
-## WSL2 기능 활성화 상태 점검 및 켜기
-- 아래의 명령들은 Powershell을 관리자권한을 열어서 설정을 진행하셔야 합니다.
-- Powershell에서 아래의 명령으로 소프트웨어적으로도 활성화 상태를 점검합니다.
+- CPU의 가상화 지원여부   
+`Ctrl`+`Shift`+`Esc` 키를 사용하여 작업관리자로 진입하고 성능/CPU에서 가상화:  사용/사용안함 무엇인지 확인
+- BIOS Virtualization Technology   
+- Windows 운영체제는 가능한데 CPU에 가상화: 사용안함으로 되어 있다면 BIOS에 들어가서 Virtualization Technology(Intel VT-x / AMD SVM) 항목을 직접 찾아 Enabled로 바꿔야 합니다.   
+하드웨어적 점검 완료 후 소프트웨어적 설정 점검을 진행합니다.
+- Powershell 관리자권한: WSL과 Virtual 옵션상태를 알아봅니다.
 ```
 Get-WindowsOptionalFeature -Online -FeatureName Microsoft-Windows-Subsystem-Linux
 Get-WindowsOptionalFeature -Online -FeatureName VirtualMachinePlatform
