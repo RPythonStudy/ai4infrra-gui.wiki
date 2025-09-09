@@ -5,21 +5,29 @@
 
 # Prerequisites (전제조건)
 ## 필수 전제조건
-- Git: project clone에 필요. 설치는 아래 참고
-	- WSL2/Linux: `sudo apt install git`
-	- Windows: [Git for Windows](https://git-scm.com/download/win)
-	- macOS: `brew install git` 또는 Xcode Command Line Tools
-- R/Python: 둘 중 하나 또는 둘다
+- Git   
+  프로젝트를 다운로드(=clone)하는 명령을 위해 필요합니니다.   
+- R/Python   
+  프로젝트에 따라 둘 중 하나가 필요합니다.
+설치는 개발환경구축 가이드를 참고하시길 바랍니다.
 
 ## 권장 전제조건
-- R 4.4.5
-- rig
-- RStudio(or RStudio Server)
-- Python 3.12.10
-- pyenv
-- VS Code (Python Extension)
-- make (자동화 tool)
+- pyenv   
+  파이썬 설치 시 버전별로 관리해주고 프로젝트별로 지정된 버전을 연결해 줍니다.
+- Python 3.12.10   
+  stalbe version이라 선택하였습니다.
+- VS Code (with Python Extension)   
+  RStudio로도 가능하기도 하지만 파이썬 프로젝트에서는 권장됩니다.
+- make   
+  일종의 자동화도구입니다. 연구회 프로젝트를 clone 한 후에 자동화 스크립트가 만들어져 있는 경우에는 유용합니다.
+- rig   
+  R 설치 시 버전별로 관리해줍니다. 아직은 프로젝트별로 지정된 버전을 연결하는 기능은 구현되지 않았으며 Windows에는 제한점이 많아 비추천입니다.
+- R 4.4.3   
+  stalbe version이라 선택하였습니다.      
+- RStudio(or RStudio Server)   
+  R로 구현된 프로젝트에는 강추입니다.
 - Quarto
+  연구회에서는 Quarto 문서작성으로 의학논문작성 예시가 때때로 포함되어 추천됩니다.
 
 # Repository Cloning
 - RStudio/RStudio-server/VS code 등의 IDE에서 git을 사용하여 프로젝트를 클론할 수 있습니다.
