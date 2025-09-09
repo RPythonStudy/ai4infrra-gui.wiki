@@ -374,9 +374,10 @@ pyenv 3.1.1
 ```
 pyenv install 3.12.10
 ```
-- pyenv는 사용자전역의 default 버전을 지정하도록 되어 있습니다. 아래의 명령을 실행합니다.
+- pyenv는 사용자전역의 default 버전을 지정하도록 되어 있습니다. 아래의 명령을 실행한 후 가용한 버전을 확인합니다.
 ```
 pyenv global 3.12.10
+pyenv versions
 ```
 - * 3.12.10 (set by C:\Users\dev\.pyenv\pyenv-win\version)
 
