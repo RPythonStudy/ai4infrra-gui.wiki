@@ -149,36 +149,86 @@ wsl --shutdown
      즉, “목록을 보고 실제로 프로그램들을 최신 버전으로 교체하는 것”입니다.
 
 ## git 설치
+- git는 프로젝트 버전관리에 필요하고 github에 프로젝트 소스를 clone 할 때도 사용   
+하므로 반드시 필요합니다.
 - Ubuntu에도 stable 버전의 git는 설치되어 있지만, 저자의 경우 노트북과 PC의 개발환경을 동일하게 유지하게 위해 버전을 동일하게 유지하고 있습니다. 그래서 ubuntu를 설치할 때도 버전을 지정하여 설치합니다.
-- git의 설치파일의 저장소는 ubuntu apt에 없기 때문에 아래의 명령으로 apt 목록에 추가해 줍니다.
+- git의 설치파일의 저장소는 ubuntu apt에 없기 때문에 아래의 명령으로 apt 목록에 추가한후 목록을 최신화합니다.
 ```
 sudo add-apt-repository ppa:git-core/ppa
 sudo apt update
+```
+- 원하는 버전을 지정해서 설치합니다.
+```
 sudo apt install git=1:2.51.0-0ppa2~ubuntu24.04.1
 ```
 - 검증은 버전을 확인하시면 됩니다.
+```
+git --version
+```
 
-- 설치 이후에 경로는 설정하고 초기화 스크립트를 사용자환경이 시작될 때 마다 실행될 수 있도록 합니다.
-- 이를 위해서 ~/.bashrc 파일의 마지막 부분에 아래을 추기해 줍니다.
+## pyenv 설치
+- 프로젝트마다 파이썬의 버전을 다르게   
+  적용하는데 도움이 되는 앱입니다.
+- 소스를 직접 빌드   
+  하기 때문에 관련된 패키지들을 먼저 많이 설치해야 합니다.
+```
+sudo apt update
+sudo apt install -y build-essential libssl-dev zlib1g-dev \
+    libbz2-dev libreadline-dev libsqlite3-dev wget curl llvm \
+    libncursesw5-dev xz-utils tk-dev libxml2-dev libxmlsec1-dev libffi-dev liblzma-dev
+```
+- 설치명령 다운로드 후 실행   
+  을 위해 아래의 명령을 실행합니다.
+```
+curl https://pyenv.run | bash
+```
+- pyenv의 경로설정   
+  을 위해 사용자별 부팅시 자동화스크립트에 해당하는 ~/.bashrc 파일을 아래의 명령으로 편집상태로 만듭니다.   
+```
+sudo nano ~/.bashrc
+```
+- pyenv 명령어 자체의 경로, 심볼릭링크 경로, shell 통합기능, 가상환경 자동 활성 등을 위해 아래의 스크립트를 제일 마지막에 추가합니다.
 ```
 export PATH="$HOME/.pyenv/bin:$PATH"
+eval "$(pyenv init --path)"
 eval "$(pyenv init -)"
 eval "$(pyenv virtualenv-init -)"
 ```
-### 검증
+- `CTRL+O`, `ENTER`, `CTRL+X` 순으로 진행하면 저장이 됩니다.
+- 완성할려면 shell을 다시 실행해야 합니다.
+```
+source ~/.bashrc
+```
+
+- 검증은 버전으로 하시면 됩니다. (pyenv 2.6.7)
 ```
 pyenv --version
 ```
-pyenv 2.6.7
+`pyenv 2.6.7` 출력되면 정상입니다.
+
 
 ## Python 설치
-- 원하는 버전을 단순히 지정만 해도 잘 설치됩니다.
+- 원하는 버전 설치   
+   는 아래의 버전만 지정하는 간단한 명령에도 잘 설치됩니다.
 ```
 pyenv install 3.12.10
 ```
+- 검증   
+  은 현재 설치된 파이썬들이 버전들을 조회해보면 좋습니다.   
+```
+pyenv versions
+```
+- 기본버전 지정   
+  을 아래의 명령으로 합니다.
+```
+pyenv global 3.12.10
+```
+
+
 ## VS Code + WSL2 Extension
 - code server라고 리눅스환경에서 사용하는 IDE가 있지만 WSL2에서는 Windows에 설치된 VS Code에 WSL2 Extension을 설치해서 양측을 모두 사용하는 것이 추천됩니다.
-- 단순히 WSL 확장을 설치만 하면 사용 가능합니다. 
+- Windows 개발환경구축에서 scoop, git, VS Code 설치를 진행하시길 추천드립니다.
+- VS Code 설치 후에는 Python과 WSL 확장을 설치만 하면 사용 가능합니다. 
 
 ## rig 설치
 - rig는 R 언어를 버전별로 관리해 주는 툴입니다. 
@@ -234,9 +284,9 @@ make --version
 ```
 
 
-# Windows
+# Windows 개발환경구축
 
-## 표준사용자 Scoop 설치
+## Scoop 설치
 Windows용 command-line 패키지 설치 매니저입니다.
 * 이를 사용하지 않고 표준사용자 계정으로 설치를 진행해도 버전관리에 불편함에 있을 뿐이므로 원치 않으시면 패스하셔도 됩니다.
 * 또한 일부 패키지들은 native와 달리 원하는 버전이 아직 update되지 않아서 그냥 표준사용자 계정으로 설치하는 경우도 있습니다.
@@ -244,7 +294,7 @@ Windows용 command-line 패키지 설치 매니저입니다.
 * 이미 많은 앱들이 설치된 표준사용자계정이라면 모두 scoop로 재설치하는 것보다 scoop 없이 진행할 수 있습니다.
 
 ### 설치
-- `Win+X` 핫키를 이용해서 Windows PowerShell 터미널을 관리자권한이 아닌 상태로 엽니다.
+- `Win+X` 핫키를 이용해서 Windows PowerShell 터미널을 관리자권한이 아닌 상태로 엽니다. (표준사용자 계정에서는 어차피 관리자권한으로 열리지는 않을 것 같습니다.)
 - 아래의 명령으로 Powershell이 다운로드한 파일도 실행할수 있도록 실행권한을 재설정합니다.
 ```powershell
 Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
