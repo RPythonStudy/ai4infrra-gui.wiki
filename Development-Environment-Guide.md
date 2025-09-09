@@ -247,8 +247,14 @@ rig --version
 ```
 rig add 4.4.3
 ```
+- 기본값 지정   
+  은 아래의 명령어로 진행하며 pyenv와 약간 다르므로 주의를 요합니다.
+```
+rig default 4.4.3
+```
 
 ## rstudio-server 설치
+WSL2는 RStudio 서버처럼 GUI를 지원하지 못합니다. 그래서 browse에서 작동하는 rstudio-server를 설치합니다.
 ```
 sudo apt-get install gdebi-core
 wget https://download2.rstudio.org/server/jammy/amd64/rstudio-server-2024.12.1-563-amd64.deb
