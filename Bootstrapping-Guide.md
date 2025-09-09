@@ -197,4 +197,4 @@ renv::restore()
 ### Quarto 프로젝트 준비 완료 검증
 - 다음 단계의 preview에 앞서 posts/about.qmd 파일을 열어서 setup 청크를 실행하여 로그가 잘 출력되는지 확인을 해서 메모리에 환경변수가 올라가 있도록 합니다.
 - 그 상태에서 posts/about.qmd 파일을 열어서 Preview를 실행하고 터미널에서 quarto render가 오류없이 실행되면 준비가 완료된 것입니다.
-- 
+
