@@ -157,7 +157,7 @@ wsl --shutdown
 ```
 sudo add-apt-repository ppa:git-core/ppa
 ```
-이 때 다소 시간이 걸리니 잠시만 기다려 주세요.   
+이 때 아무런 출력없이 다소 시간이 걸리니 잠시만 기다려 주세요.   
 성공하면 다음단계로   
 ```
 sudo apt update
