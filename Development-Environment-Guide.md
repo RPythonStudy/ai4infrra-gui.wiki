@@ -113,7 +113,7 @@ wsl --set-default-version 2
 ```
 wsl --install -d Ubuntu-24.04
 ```
-cf) 만약에 linux kernel 버전이 낮아서 설치할 수 있는 Ubuntu 버전이 낮다면 MciroSoft Market에서 24.01 버전을 설치할 수 있습니다.
+cf) 만약에 설치할 수 없다는 출력된다면, 차선책으로 Mcirosoft Store에서 Ubuntu 24.04.01 LTS를 설치하시면 됩니다.   
 - default Unix user accout   
 은 원하시는데로 설정하기고
 - password   
@@ -157,7 +157,7 @@ wsl --shutdown
 ```
 sudo add-apt-repository ppa:git-core/ppa
 ```
-이 때 생각보다 시간이 오래 걸릴 수도 있으니 이는 먹통이 아니니 잠시만 기다려 주세요.   
+이 때 다소 시간이 걸리니 잠시만 기다려 주세요.   
 성공하면 다음단계로   
 ```
 sudo apt update
