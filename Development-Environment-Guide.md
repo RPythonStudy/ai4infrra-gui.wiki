@@ -243,12 +243,13 @@ pyenv global 3.12.10
 `which sudo` apt update
 `which sudo` apt install r-rig
 ```
-### 검증
+- 설치 후 검증은 버전으로 진행합니다.
 ```
 rig --version
 ```
 
 ## R 설치
+- rig 가 설치된 상태에서는 매우 쉽습니다. add 명령만 사용하면 됩니다.
 ```
 rig add 4.4.3
 ```
@@ -259,13 +260,13 @@ rig default 4.4.3
 ```
 
 ## rstudio-server 설치
-WSL2는 RStudio 서버처럼 GUI를 지원하지 못합니다. 그래서 browse에서 작동하는 rstudio-server를 설치합니다.
+- Windows 10 하부시스템오로써의 WSL2는 GUI (Graphic User Interface)를 지원 RStudio 서버처럼 GUI를 지원하지 못합니다. 그래서 browse에서 작동하는 rstudio-server를 설치합니다.
 ```
 sudo apt-get install gdebi-core
 wget https://download2.rstudio.org/server/jammy/amd64/rstudio-server-2024.12.1-563-amd64.deb
 sudo gdebi rstudio-server-2024.12.1-563-amd64.deb
 ```
-### 접속
+- 설치완료 후에는 브라우져에 아래의 주소를 입력해서 접속합니다. (폐이지를 추가하는 것이 좋습니다.)
 ```
 http://localhost:8787
 ```
