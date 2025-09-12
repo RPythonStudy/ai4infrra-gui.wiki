@@ -303,20 +303,18 @@ Windows용 command-line 패키지 설치 매니저입니다.
 * 또한 일부 패키지들은 native와 달리 원하는 버전이 아직 update되지 않아서 그냥 표준사용자 계정으로 설치하는 경우도 있습니다.
 * Docker Desktop처럼 부팅이후에 시스템서비스로 항상 구동되어야 하는 경우 관리자권한 사용자게정에서 시스템에 설치가 필요합니다. 따라서 이 경우도 scoop로 설치하지 않습니다.
 * 이미 많은 앱들이 설치된 표준사용자계정이라면 모두 scoop로 재설치하는 것보다 scoop 없이 진행할 수 있습니다.
-
-### 설치
-- `Win+X` 핫키를 이용해서 Windows PowerShell 터미널을 관리자권한이 아닌 상태로 엽니다. (표준사용자 계정에서는 어차피 관리자권한으로 열리지는 않을 것 같습니다.)
-- 아래의 명령으로 Powershell이 다운로드한 파일도 실행할수 있도록 실행권한을 재설정합니다.
+- 설치는 아래를 따라서 진행합니다.
+   - `Win+X` 핫키를 이용해서 Windows PowerShell 터미널을 관리자권한이 아닌 상태로 엽니다. (표준사용자 계정에서는 어차피 관리자권한으로 열리지는 않을 것 같습니다.)
+   - 아래의 명령으로 Powershell이 다운로드한 파일도 실행할수 있도록 실행권한을 재설정합니다.
 ```powershell
 Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
 ```
-- 아래의 명령으로 scoop를 설치합니다.
+   - 아래의 명령으로 scoop를 설치합니다.
 ```powershell
 irm get.scoop.sh | iex
 ```
 - 보안과 관련하여 PowerShell을 관리자권한으로 열면 오류가 발생하니 주의를 요합니다.
-
-### 설치검증
+- 설치검증은 버전을 확인합니다.
 ```
 scoop --version
 ```
@@ -324,14 +322,12 @@ scoop --version
 
 ## 표준사용자 Git 설치
 프로젝트 버전관리 및 clone을 위해서는 필수적이므로 반드시 설치하셔야 합니다.
-
-### 설치
 - Scoop를 통하지 않는 일반적인 설치는 연구회 웹사이트를 참고하세요. (https://rpythonstudy.github.io/website/posts/tools/git/git_install.html)
 - Scoop를 통한 설치는 아래 명령을 실행하시면 됩니다. 
 ```powershell
 scoop install git
 ```
-### 설치검증
+- 설치 검증은 버전으로 하시면 됩니다.
 ```
 git --version
 ```
@@ -342,40 +338,31 @@ git --version
 - scoop로 pyenv를 설치하고 싶었으나 scoop를 통한 방식은 pyenv update가 너무 늦어 아직은 python 3.12.10을 설치할 수 없는 상태였습니다.
 - 따라서 scoop 방식이 아닌 아래의 clone 방식으로 표준사용자 환경에 설치 진행하였습니다.
 - 관리자권한 사용자의 경우도 pyenv는 같은 방식으로 설치하시길 바랍니다.
-
-### 이전설치 확인
-- 혹시라도 Windows 환경에 이전에 설치가 되었는지 확인이 필요하다면 아래의 명령을 실행해 
+- 혹시라도 이전 설치를 확인할려면 아래의 명령을 실행해 봅니다.
 ```
 Get-Command pyenv -ErrorAction SilentlyContinue
 ```
-### 이전설치 제거
-- 설치폴더 제거하면 됩니다.
+- 설치 중 문제가 발생한다던지 등의 상황에서 이전설치 제거하고자 하신다면 설치폴더 제거하면 됩니다.
 ```
 Remove-Item -Recurse -Force $HOME\.pyenv
 ```
-- 환경변수에서 제거가 필요하시면 수동으로 제거하시길 바랍니다.
-
-### 설치
-- Windows PowerShell에서 아래의 명령을 실행합니다.
-- 설치는 C:\Users\<사용자명>\.pyenv\로 진행됩니다.
+- 설치제거 시 환경변수에서 제거가 필요하시면 수동으로 제거하시길 바랍니다.
+- 설치는 Windows PowerShell에서 아래의 명령을 실행합니다. (C:\Users\<사용자명>\.pyenv\로 진행됩니다.)
 ```powershell
 Invoke-WebRequest -UseBasicParsing -Uri "https://raw.githubusercontent.com/pyenv-win/pyenv-win/master/pyenv-win/install-pyenv-win.ps1" -OutFile "./install-pyenv-win.ps1"; &"./install-pyenv-win.ps1"
 ```
 - 오류가 발생하면 chatGPT를 활용해서 해결하시길 바랍니다.
-
-### 검증
+- 설치 검증은 버전으로 하시면 됩니다.
 ```
 pyenv --version
 ```
-pyenv 3.1.1
+- pyenv 3.1.1
 
 
 ## 표준사용자 python 설치
 - 기존의 system에 설치된 python이 있더라도 pyenv의 경로가 우선되기 때문에 꼭 시스템 설치를 제거하지 않더라도 사용 가능합니다.
 - 관리자권한 사용자도 같은 방식으로 설치가 가능합니다.
-
-### pyenv를 이용한 설치
-- 아래의 명령으로 원하는 버전의 파이썬을 설치합니다.
+- pyenv를 이용한 설치는 아래의 명령으로 원하는 버전의 파이썬을 설치합니다.
 ```
 pyenv install 3.12.10
 ```
@@ -390,7 +377,6 @@ pyenv versions
 ## 표준사용자 VS Code 설치
 - 일반적인 방법은 연구회 웹사이트를 참고하시길 바랍니다. (https://rpythonstudy.github.io/website/posts/Python/install/VSCode_setup.html)
 - 표준사용자는 아래의 scoop를 통한 설치를 추천합니다.
-### 설치
 - scoop를 통한 설치는 먼저 아래의 명령을 실행합니다. 
 ```
 scoop bucket add extras
@@ -398,9 +384,7 @@ scoop install vscode
 ```
 - 첫번째 명령은 scoop의 extras bucket을 추가하는 명령입니다. scoop의 기본 bucket에는 VS Code가 없기 때문입니다.
 - 'vscode' (1.103.2) was installed successfully!
-
-### 실행
-- PowerShell에서 아래의 명령을 실행합니다.
+- 실행은 PowerShell에서 아래의 명령을 실행합니다.
 ```
 code
 ```
@@ -410,23 +394,21 @@ code
 - 특히 Windows, macOS, Linux 모든 환경에서 사용할 수 있어 유용합니다.
 - 이 프로젝트에서는 clone 된 프로젝트를 사용할 수 있도록 준비하는 과정 상당부분을 make로 자동화하였습니다.
 - 따라서 clone 된 프로젝트를 편리하게 설정을 마무리할려면 설치하는 것이 좋습니다.
-
-### 설치
-- 아래의 명령으로 설치하시면 됩니다.
+- 설치는 아래의 명령으로 설치하시면 됩니다.
 ```
 scoop install make
 ```
-### 검증
+- 설치검증은 버전을 확인하시면 됩니다.
 ```
 make --version
 ```
 - GNU Make 4.4.1
 
-## rig
+## rig 설치는 비추천
 - R 언어 자체의 버전 관리를 위해 사용됩니다.
 - 그러나 rig는 설치 시 관리자 권한이 필요하므로 이 개발환경구축의 정책과 일치하지 않으므로 진행하지 않았습니다.
 
-## 표준사용자 R 설치
+## 표준사용자 R 직접 설치
 - scoop로 R을 설치할 수도 있습니다만 레지스트리에 등록되지 않아서 RStudio에서 R 경로를 인식하지 못하는 제한점이 있습니다.
 - 그래서 CRAN으로부터 윈도우용 설치파일을 다운로드하여 표준사용자 폴더에 직접 설치하는 방법으로 진행하였습니다.
 ```
@@ -460,12 +442,11 @@ Sys.which("make")
 ## 표준사용자 quarto 설치
 - Quarto 문서를 렌더링 등에 필요합니다.
 - 1.6.42 버전에서는 RPythonStudy/website 렌더링시에 오류가 없었으나 이후의 버전에서 오류가 발생하였습니다.
-### 설치
-- 그래서 이 프로잭트에서는 Quarto 버전을 아래와 같이 표준사용자 환경에 설치하였습니다.
+- 이 프로잭트에서는 Quarto 버전을 아래와 같이 표준사용자 환경에 설치하였습니다.
 ```
 scoop install quarto@1.6.42
 ```
-### 검증
+- 설치 검증은 버전으로 하시면 됩니다.
 ```
 quarto --version
 ```
