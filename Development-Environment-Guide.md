@@ -273,8 +273,7 @@ http://localhost:8787
 ## quarto 설치
 - Quarto 문서를 렌더링 등에 필요합니다.
 - 1.6.42 버전에서는 RPythonStudy/website 렌더링시에 오류가 없었으나 이후의 버전에서 오류가 발생하였습니다.
-### 설치
-- 그래서 이 프로잭트에서는 Quarto 버전을 아래와 같이 설치하였습니다.
+- 그래서 이 프로잭트에서는 오류가 없었던 버전을 지정해서 아래와 같이 설치하였습니다.
 ```
 QUARTO_VERSION=1.6.42
 wget https://github.com/quarto-dev/quarto-cli/releases/download/v${QUARTO_VERSION}/quarto-${QUARTO_VERSION}-linux-amd64.tar.gz
