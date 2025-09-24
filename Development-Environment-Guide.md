@@ -72,7 +72,7 @@ sudo 권한이 없는 계정으로, 시스템 변경은 불가하지만 프로�
 이하 아래의 Powershell을 사용하실 때 붙여넣기가 호환이 잘 될 것입니다.
 
 
-## WSL2 설정
+## WSL2 설치 설정
 - Window10 2014 (Build 19041) 이상   
 에서는 Windows 하부 시스템으로써의 Linux를 안정적으로 사용할 수 있습니다. 
 - systeminfo   
@@ -101,6 +101,20 @@ dism.exe /online /disable-feature /featurename:Microsoft-Windows-Subsystem-Linux
 - WSL2 버전 지정이 필요합니다. 
 ```
 wsl --set-default-version 2
+```
+
+## WSL2 환경 설정
+몇가지 주요설정을 wsl.config 파일을 통해 이루어지는데 문제는 Window11에서만 systemd 설정이 가능하다.
+
+### WSL 전역설정 구성
+C:\Users\<UserName>\.wslconfig
+
+### WSL 배포판별 구성
+- 위치: /etc/wsl.conf   
+- rstduio-server를 자동실행하는 예제이다.
+```
+[boot]
+command="bash -c '/usr/local/bin/start-rstudio'"
 ```
 
 
