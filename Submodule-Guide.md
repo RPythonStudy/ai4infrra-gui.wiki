@@ -1,7 +1,5 @@
 <!-- USER-GUIDE: 이 문서는 사용자 전용 Guide입니다. -->
-
-# 문서목적
-사용자가 wiki 등의 submodule이 포함된 특정 원격저장소(=프로젝트)를 git 버전관리 방법을 설명합니다.
+> 이 문서는 사용자가 wiki 등의 submodule이 포함된 특정 원격저장소(=프로젝트)를 git 버전관리 방법을 설명합니다.
 
 # Cloning with Wiki
 - Submodule(예시 wiki)과 프로젝트(예시 rpy-quarto-template)를 한번에 clone할려면 아래의 예시 명령을 이용할 수 있습니다.
