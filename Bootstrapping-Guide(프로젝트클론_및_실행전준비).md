@@ -1,7 +1,8 @@
 <!-- wiki/Bootstrapping-Guide.md -->
 <!-- USER-GUIDE: 이 문서는 사용자 전용 Guide입니다. -->
 
-> 이 문서는 github remote repository로부터 특정 프로젝트를 로컬로 clone하고, 프로젝트를 준비하는 과정을 안내합니다.
+> 이 문서는 RPython연구회에서 Github에 만들어둔 특정 프로젝트를 로컬로 clone하고, 실행 전에 준비하는 공통되는 과정을 안내합니다.
+> 공통적인 과정 외 추가적인 특정 프로젝트 고유의 준비과정이 있는 경우 Project-Setup-Guide.md에서 안내하도록 하였습니다.
 
 # Prerequisites (전제조건)
 ## 필수 전제조건
