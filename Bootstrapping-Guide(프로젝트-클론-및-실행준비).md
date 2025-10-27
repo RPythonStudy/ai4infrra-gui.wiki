@@ -1,16 +1,19 @@
 <!-- wiki/Bootstrapping-Guide.md -->
 <!-- USER-GUIDE: 이 문서는 사용자 전용 Guide입니다. -->
 
-> 이 문서는 RPython연구회에서 Github에 만들어둔 특정 프로젝트를 로컬로 clone하고, 실행 전에 준비하는 공통되는 과정을 안내합니다.
+> 이 문서는 RPython연구회에서 Github에 만들어둔 특정 프로젝트를 로컬로 clone하고, 실행 전에 준비하는 공통되는 과정을 안내합니다.   
 > 공통적인 과정 외 추가적인 특정 프로젝트 고유의 준비과정이 있는 경우 Project-Setup-Guide.md에서 안내하도록 하였습니다.
 
 # Prerequisites (전제조건)
+> 아래의 사항들은 프로젝트를 클로닝하기 전에 미리 준비되어 있어야 하는 사항들입니다.   
+> 설치방법들은 Development Environment Guide(프로젝트 실행환경구축) 문서에서 안내하고 있으므로 필수 전제조건은 반드시 설치를 하시고 권장 전체조건도 가급적 설치를 해주시길 바랍니다.   
 ## 필수 전제조건
 - Git   
   프로젝트를 다운로드(=clone)하는 명령을 위해 필요합니니다.   
 - R/Python   
-  프로젝트에 따라 둘 중 하나가 필요합니다.
-설치는 개발환경구축 가이드를 참고하시길 바랍니다.
+  프로젝트에 따라 둘 중 하나가 필요합니다.   
+- 표준사용자계정으로 설치할려면 실행환경구축 문서를 참고하시고, 관리자계정으로 설치할려면 연구회웹사이트 해당페이지를 참고하시길 바랍니다.
+
 
 ## 권장 전제조건
 - pyenv   
@@ -31,27 +34,43 @@
   연구회에서는 Quarto 문서작성으로 의학논문작성 예시가 때때로 포함되어 추천됩니다.
 
 # Repository Cloning
-- RStudio/RStudio-server/VS code 등의 IDE에서 git을 사용하여 프로젝트를 클론할 수 있습니다.
-- 클론으로 생성하고자 하는 폴더 위에 빈 프로젝트 상태에서 터미널에서 시작합니다.
+- 연구회의 Github 원격저장소(https://github.com/orgs/RPythonStudy/repositories)에는 다수의 프로젝트이 만들어져 있습니다.
+- 사용자들의 로컬에 git이 이미 설치되어 있다면 RStudio/RStudio-server/VS code 등의 IDE에서 git을 사용하여 프로젝트를 클론할 수 있습니다.
+- 클론으로 생성하고자 하는 폴더 위에 빈 프로젝트 상태에서 각 IDE의 터미널에서 시작하는 것이 일반적입다.
+
+## 해당하는 원격저장소 URL 확인
+- 프로젝트마다 원격저장소 URL이 다르므로, 클론하고자 하는 프로젝트의 원격저장소 URL을 확인합니다.
+- 확인하는 방법은 연구회 웹사이트 해당페이지 (https://rpythonstudy.github.io/website/posts/tools/git/hands_on_git_clone.html)를 참고하시길 바랍니다.
+- 예를 들어, rpy-quarto-template 프로젝트의 경우에는 다음의 URL (https://github.com/RPythonStudy/rpy-quarto-template.git)이 됩니다
+
+## Cloning without Wiki
+- Wiki 문서 없이 clone 대상 프로젝트만 clone하려면 아래의 clone 명령을 이용할 수 있습니다.
+- 이는 아래의 clone 명령으로 가능합니다.
+```
+git clone <repository-url> <project-folder>
+```
+- 예를 들어, rpy-quarto-template 프로젝트의 경우에는 아래와 같습니다.
+```
+git clone https://github.com/RPythonStudy/rpy-quarto-template.git rpy-quarto-template
+```
+- 일반연구자들은 굳이 Wiki 문서를 clone할 필요는 없으므로 이 방법을 권장합니다.
+
 ## Cloning with Wiki
 - Clone 대상 프로젝트가 submodule로 Wiki 문서를 포함하고 있고,
-- 사용자가 Wiki 문서까지 한번에 clone하기를 원한다면,
+- 이 프로젝트의 공동개발자 등으로써 Wiki 문서까지 한번에 clone하기를 원한다면,
 - 아래의 clone 명령으로 한번에 clone 할 수 있습니다.
+```
 - git clone --recurse-submodules <repository-url> <project-folder>
 ```
+- 예를 들어, rpy-quarto-template 프로젝트의 경우에는 아래와 같습니다.
+```bash
 git clone --recurse-submodules https://github.com/RPythonStudy/rpy-quarto-template.git rpy-quarto-template
 ```
-- 이후의 준비과정에서 <project-folder>는 PROJECT_NAME 등으로 사용되므로 신중하게 결정하시길 바랍니다.
-- wiki 문서를 수정하지 않는다면 추가 작업은 필요 없습니다. 하지만 추가작업을 원한다면, submodule의 경우 clone 된 후 head가 detach 상태이므로 수정 작업을 하기전에 반드시 wiki 폴더로 이동하여 master branch로 checkout해야 합니다.
+- 이후의 준비과정에서 <project-folder>는 PROJECT_NAME 등의 환경변수로 사용되므로 이를 참고하여 결정하시길 바랍니다.
+- wiki 문서를 수정하지 않는다면 추가 작업은 필요 없습니다. 하지만 추가작업을 원한다면, submodule의 경우 clone 된 후 head가 detach 상태이므로 수정 작업을 하기전에 wiki 폴더로 이동하여 master branch로 checkout해야 할 수 있습니다.
 ```bash
 cd wiki
 git checkout master
-```
-
-## Cloning without Wiki
-- Wiki 문서 없이 clone 대상 프로젝트만만 clone하려면 아래의 clone 명령을 이용할 수 있습니다.
-```
-git clone https://github.com/RPythonStudy/rpy-quarto-template.git rpy-quarto-template
 ```
 
 ## Cloning 검증
@@ -67,8 +86,8 @@ git clone https://github.com/RPythonStudy/rpy-quarto-template.git rpy-quarto-tem
 - VS code에서 프로젝트에 진입했다면, Python Extension이 설치되어 있는지 확인합니다. 설치되어 있지 않다면 설치합니다.
 
 ### Python 버전 일치시키기
-- .python-version 파일에 개발에 사용된 Python 버전이 기록되어 있습니다. Clone된 프로젝트를 사용하기 위해서 Python 가상환경을 사용하게 되는데 이때 시스템에 해당버전이 설치되어 있어야 합니다.
-- pyenv는 여러버전의 Python을 사용할 때 편리한 버전관리 툴입니다. 이를 통해서 Python을 설치해 두었다면 clone된 프로젝트에 원하는 버전을 적용시키는 것이 매우 쉽게 됩니다. 
+- RPython연구회에서 저자가 만든 파이썬 프로젝트들은 대부분 .python-version 파일에 개발에 사용된 Python 버전이 기록되어 있습니다. 따라서 Clone된 프로젝트에 Python 가상환경을 활성호시에 해당버전의 파이썬을 이용할 수 있다면 버전을 일치시키시면 됩니다. 만약 일치시키지 않아도 큰 문제는 없을 것이라 생각되며, 단순히 가상환경을 설치한다면 시스템 기본 파이썬이 가상환경으로 활성화 된다고 이해하시면 됩니다.   
+- pyenv는 여러버전의 Python을 사용할 때 편리한 버전관리 툴입니다. Pyenv로 Python을 버전별로 설치해 두었다면 clone된 프로젝트에 원하는 버전을 적용시키는 것이 매우 쉽게 됩니다. 
 - 수작업으로 터미널에서 아래의 명령 실행으로 설정토록 합니다.
 ```bash
 pyenv local 3.12.10
@@ -77,6 +96,8 @@ pyenv local 3.12.10
 ```bash
 python --version
 ```
+- 이 프로젝트에서는 .python-version 파일의 버전을 인식하여 해당 Python 버전으로 가상화 환경을 생성하고 필요한 패키지를 설치하는 일련의 과정을 는 과정을 하나의 자동화 스을 Python 3.12.10을 사용하였으므로 위와 같이 설정하였다면, python --version 명령의 결과가 Python 3.12.10으로 나와야 합니다.
+- 만약 pyenv를 사용하지 않는다면, 시스템에 설치된 Python 버전을 확인하시고, 가능하다면 Python 3.12.10을 설치하시길 바랍니다.
 
 ### Python 가상환경 설정
 - R에서 renv로 패키지를 독립적으로 관리했듯이 Python에서도 가상환경을 만드는 패키지 venv를 통해 패키지를 독립적으로 관리합니다. Python에서는 가상환경이 Python 버전까지도 고정되는 장점이 있습니다.
